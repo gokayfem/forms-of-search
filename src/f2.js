@@ -52,14 +52,14 @@ const skin = mat(
  face*=.79+.42*pore;
  float arc=G((O.y-.04-.018*sin(O.x*10.))*83.);
  face+=vec3(.03,.22,.33)*arc;
- 
+
  float mouth=G(213.*(O.y+.016+.24*(O.x-.61)))*S(.5,.55,O.x);
  c=(face+shine*(.08+.33*rim+.27*bar))*(.43+.77*scale)*(.34+.84*lamp*diff);
  c+=lamp*(.32*peak(spec,43.)+rim*.16)*(.29+scale);
  c+=shine*peak(spec,73.)*pearl+vec3(.17,.51,.69)*G((r.y-.54+.07*tissue)*18.);
  c*=1.-.88*sat(max(gill,mouth));
  c+=vec3(.13,.28,.34)*G((O.y+.029+.24*(O.x-.61))*214.)*S(.5,.55,O.x);
- 
+
  c+=vec3(.07,1.55,1.8)*G(126.*(O.y+.054))*G(6.*(O.x-.024))*peak(cos(O.x*100.),2.);
  c+=vec3(2.,.61,.065)*sat(dot(n,normalize(-P)))/(1.+dot(P,P));
  `,
@@ -150,7 +150,7 @@ batch(
   },
 )
 const rock = mat(`float f=fb(P.xz*4.+P.y*7.);float reef=fb(P.xy*43.+P.z*12.);float moss=fb(P.xz*7.+P.y);
- 
+
  c=mix(vec3(.012,.019,.017),vec3(.011,.047,.032),moss)*(.17+reef)*(.12+diff*(.22+1.8*f))*lamp+vec3(1.12,.19,.028)*f/(2.+dot(P,P));`)
 batch(new T.IcosahedronGeometry(1, 1), rock, 1900, () => {
   let x = rnd(-18, 18),

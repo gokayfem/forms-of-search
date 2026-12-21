@@ -98,13 +98,13 @@ const rose = mat(
   `
  float f=fb(q*vec2(64.,12.));float rib=sin(q.x*114.+q.y*6.+no(q*14.)*1.7);
  float line=G((fract(q.x*8.+f*.12)-.5)*24.);
- 
+
  float h=S(.06,.88,q.y+.054*rib+.16*info.w);
  vec3 rose=mix(vec3(.53,.027,.064),vec3(1.,.75,.69),h);
  c=rose*(.22+lamp*(.16+.44*diff+.46*peak(-dot(sun,V),3.)))*(.61+.59*data.y);
  c*=.86+.25*f+.18*line;
  c+=.17*rim*lamp+.24*vec3(1.,.26,.15)*peak(-dot(sun,V),2.1)*q.y;
- 
+
  `,
   `float f=S(info.x,info.x+5.2,tm);
  float roll=-1.38*(1.-f)+.081*sin(tm*1.6+info.y)+.176*(info.w-.51);

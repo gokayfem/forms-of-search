@@ -108,4 +108,3 @@ The audit requires local MP4s. It decodes every main film, checks its frame coun
 - [After Rain](https://github.com/gokayfem/after-rain), [Winter Mail](https://github.com/gokayfem/winter-mail) and [First Song](https://github.com/gokayfem/first-song) informed the motion, lighting and shot design.
 - [Shader Skills](https://github.com/gokayfem/shader-skills) at `6b5b79a` and [GLSL Studies](https://github.com/gokayfem/glsl-studies) at `fbd8580` provided shader references. See `src/lib` for the hash and tonemapping functions, their attribution comments and the third-party licence texts. AgX is by Troy Sobotka, with the polynomial fit by Benjamin Wrensch. The hash routines reference Jarzynski and Olano.
 - Three.js supplies the WebGL scene layer. CMA, pymoo and neat-python implement the corresponding solvers. The remaining searches are in `tools/search.py` and `tools/traces.py`.
-
