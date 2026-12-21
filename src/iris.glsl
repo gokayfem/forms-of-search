@@ -1,0 +1,12 @@
+vec2 v=O.xy-vec2(.431,.033);float d=length(v);
+float a=atan(v.y,v.x+1.e-7);
+float h=fb(vec2(77.*a,d*174.)+fb(vec2(21.*a,d*214.))*.75);
+float lines=no(vec2(a*91.+sin(12.*a),73.*d));
+float radial=.29+.83*h+.45*lines;
+float iris=S(.020,.0217,d)*(1.-S(.038,.042,d));
+vec3 amber=mix(vec3(.074,.027,.006),vec3(.88,.48,.079),sat(1.7*h-.29));
+c=mix(vec3(.0007,.0017,.0031),amber*radial*(.31+.61*diff)*(.41+.72*G((d-.026)*142.)),iris);
+c+=vec3(.19,.61,.97)*(.13*rim+peak(r.y,7.))*(.4+.52*fb(11.*r.xz));
+c+=lamp*(.48*peak(spec,95.)+1.2*peak(dot(r,normalize(vec3(-.55,.83,.24))),182.));
+c+=vec3(.31,.81,1.7)*.17*G((r.y-.46+.13*r.x)*11.);
+c+=vec3(.33,.71,1.13)*G(388.*length(v-vec2(-.012,.014)));

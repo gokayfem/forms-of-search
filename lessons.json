@@ -1,0 +1,272 @@
+[
+ [
+  [
+   7,
+   12.1,
+   "Each butterfly carries 48 switches."
+  ],
+  [
+   14.7,
+   21.3,
+   "The clearest view follows the highest-scoring wings."
+  ],
+  [
+   24.3,
+   30.6,
+   "Two parents pass on a mix of their switches."
+  ],
+  [
+   34,
+   40.4,
+   "A few switches flip by chance."
+  ],
+  [
+   46,
+   53.4,
+   "By the last generation, the leading butterfly has all 48 on."
+  ]
+ ],
+ [
+  [
+   7.1,
+   12.9,
+   "Each fish starts at a different point in the search."
+  ],
+  [
+   13.7,
+   19.7,
+   "The gap between two positions gives a direction."
+  ],
+  [
+   20.3,
+   25.8,
+   "A third position becomes the start of a trial move."
+  ],
+  [
+   27.6,
+   33.8,
+   "A fish keeps a trial only if its score improves."
+  ],
+  [
+   39,
+   46,
+   "The school circles the target so we can still see each fish."
+  ]
+ ],
+ [
+  [
+   8.4,
+   14.5,
+   "The ellipse shows where the next search is likely to land."
+  ],
+  [
+   16.2,
+   22.1,
+   "Each round tests 25 points."
+  ],
+  [
+   23.3,
+   29.5,
+   "The strongest candidates pull the centre toward them."
+  ],
+  [
+   30.4,
+   37.1,
+   "The ellipse tilts and narrows along the valley."
+  ],
+  [
+   39,
+   45.4,
+   "The probes spread apart on screen as the search tightens."
+  ]
+ ],
+ [
+  [
+   7.2,
+   13,
+   "Each tree starts as a small program for branching."
+  ],
+  [
+   14,
+   19,
+   "A fork tells each child which way to turn."
+  ],
+  [
+   20,
+   24.7,
+   "Two trees can trade an entire branch of instructions."
+  ],
+  [
+   26.3,
+   32.9,
+   "The score rewards tips that reach fresh space in the canopy."
+  ],
+  [
+   43,
+   49,
+   "The tree in front grows from the final winning program."
+  ]
+ ],
+ [
+  [
+   7.2,
+   13.6,
+   "Each ship represents one design in a fleet of 36."
+  ],
+  [
+   14.4,
+   21.1,
+   "Two scores favour opposite ends of the same design range."
+  ],
+  [
+   22.3,
+   28.2,
+   "A design loses ground if another beats it on both scores."
+  ],
+  [
+   29.8,
+   36.2,
+   "Giving crowded designs less space preserves variety."
+  ],
+  [
+   45,
+   51.6,
+   "Watch the sail heights and the widths of the hulls."
+  ]
+ ],
+ [
+  [
+   7.3,
+   13.8,
+   "Nine numbers control the thickness of the ice."
+  ],
+  [
+   15.4,
+   21.5,
+   "A single parent produces one altered crystal."
+  ],
+  [
+   22.5,
+   29.1,
+   "The new crystal survives only if it gets closer to the target."
+  ],
+  [
+   31,
+   37.1,
+   "A run of failed trials makes the next changes smaller."
+  ],
+  [
+   48,
+   55,
+   "Of 280 trials, 47 improved the design."
+  ]
+ ],
+ [
+  [
+   7.5,
+   14.1,
+   "Two inputs feed the cell on the right."
+  ],
+  [
+   15,
+   21.5,
+   "The output should light up when just one input is on."
+  ],
+  [
+   23,
+   29.2,
+   "Changing the strength of a connection alters the response."
+  ],
+  [
+   30.6,
+   36.3,
+   "A mutation can also insert a whole new cell."
+  ],
+  [
+   48,
+   54,
+   "By generation 189, the network classifies all four cases correctly."
+  ]
+ ],
+ [
+  [
+   7.4,
+   14.3,
+   "Each jellyfish represents a different balance between two goals."
+  ],
+  [
+   15.7,
+   22.3,
+   "The search assigns one set of weights to each swimmer."
+  ],
+  [
+   24.2,
+   30.6,
+   "Nearby sets of weights can share a promising solution."
+  ],
+  [
+   31.4,
+   37.3,
+   "A design controls bell width, height and colour."
+  ],
+  [
+   48,
+   55.5,
+   "Together the 25 swimmers trace a range of trade-offs."
+  ]
+ ],
+ [
+  [
+   6.8,
+   12.4,
+   "The first tune gets 10 of 32 notes right."
+  ],
+  [
+   14,
+   20.7,
+   "A tiny state machine predicts each pitch from what came before."
+  ],
+  [
+   22,
+   27.8,
+   "Copies inherit small changes in their memory or their notes."
+  ],
+  [
+   36.3,
+   43,
+   "Each turn of the drum plays a later winner."
+  ],
+  [
+   49,
+   56.8,
+   "The same wrong note survives in both halves of the final tune."
+  ]
+ ],
+ [
+  [
+   7,
+   13.7,
+   "Here the search has three competing goals."
+  ],
+  [
+   14.6,
+   20.9,
+   "Each lantern carries a design in its height, width and light."
+  ],
+  [
+   22.1,
+   28.6,
+   "The algorithm compares candidates along 91 reference directions."
+  ],
+  [
+   36.5,
+   43,
+   "It favours directions with fewer designs when filling open places."
+  ],
+  [
+   51,
+   58,
+   "The result is a whole sky of different compromises."
+  ]
+ ]
+]

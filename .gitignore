@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.venv/
+.DS_Store
+__pycache__/
+*.py[cod]
+.ruff_cache/
+cache/
+frames/
+review/
+.env*
+*.mp4
+*.h264
+*.wav
+*.zip

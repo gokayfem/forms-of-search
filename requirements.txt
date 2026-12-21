@@ -1,0 +1,6 @@
+numpy==2.5.5
+scipy==1.18.1
+pymoo==0.6.2
+cma==4.6.0
+neat-python==2.0.0
+opencv-python-headless==5.1.0.95

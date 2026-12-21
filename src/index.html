@@ -1,0 +1,677 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <title>Forms of Search — Ten evolutionary algorithms in motion</title>
+    <meta
+      name="description"
+      content="Ten one-minute films driven by evolutionary algorithms. Watch the films, play the live WebGL scenes, or explore a continuous 4K butterfly shot."
+    />
+    <meta name="theme-color" content="#0c0e0e" />
+    <meta property="og:title" content="Forms of Search" />
+    <meta
+      property="og:description"
+      content="Ten evolutionary algorithms, each told in one minute through shaders and music."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://gokayfem.github.io/forms-of-search/" />
+    <meta property="og:image" content="https://gokayfem.github.io/forms-of-search/covers/title.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%230c0e0e'/%3E%3Cg fill='none' stroke='%23edc98e' stroke-width='1.6'%3E%3Cellipse cx='20' cy='20' rx='7' ry='17'/%3E%3Cellipse cx='20' cy='20' rx='7' ry='17' transform='rotate(60 20 20)'/%3E%3Cellipse cx='20' cy='20' rx='7' ry='17' transform='rotate(120 20 20)'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color-scheme: dark;
+        --bg: #0c0e0e;
+        --paper: #f4efe6;
+        --sub: #bab9b1;
+        --warm: #edc98e;
+        --rule: #ffffff22;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--paper);
+        font:
+          15px/1.5 -apple-system,
+          BlinkMacSystemFont,
+          'Helvetica Neue',
+          Arial,
+          sans-serif;
+      }
+      button,
+      a {
+        font: inherit;
+        text-decoration: none;
+        border: 0;
+        padding: 0;
+        color: inherit;
+        cursor: pointer;
+        background: none;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 2px solid var(--warm);
+        outline-offset: 5px;
+      }
+      a:hover,
+      .link:hover {
+        color: var(--warm);
+      }
+      h1,
+      h2,
+      h3,
+      p {
+        margin: 0;
+        font-weight: 400;
+      }
+      h1,
+      h2,
+      h3,
+      .serif {
+        font-family: Georgia, 'Times New Roman', serif;
+      }
+      header,
+      main,
+      footer {
+        width: min(89.5%, 1540px);
+        margin: auto;
+      }
+      header,
+      .row,
+      footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1.2em;
+      }
+      header {
+        padding: 26px 0 21px;
+      }
+      .upper,
+      .num,
+      header {
+        font-size: 11px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        font-weight: 550;
+      }
+      .mark {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+      }
+      .mark svg {
+        color: var(--warm);
+        width: 29px;
+        height: 29px;
+      }
+      header a,
+      .micro,
+      .meta {
+        color: var(--sub);
+      }
+      header a {
+        letter-spacing: 0.08em;
+      }
+      section.lead {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        background: #121916;
+        min-height: clamp(410px, 38vw, 640px);
+        display: flex;
+        align-items: center;
+      }
+      .lead::before,
+      .lead::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+      }
+      .lead::before {
+        background: url('covers/title.jpg') 100% center/auto 100% no-repeat;
+      }
+      .lead::after {
+        background: linear-gradient(
+          90deg,
+          #0e1513 0%,
+          #0e1513 22%,
+          #0e1513dc 33%,
+          #0e151351 54%,
+          transparent 74%
+        );
+      }
+      .copy {
+        padding: 5.2%;
+      }
+      h1 {
+        font-size: clamp(67px, 7.75vw, 136px);
+        letter-spacing: -0.065em;
+        line-height: 0.89;
+        margin: 27px 0 38px;
+      }
+      em {
+        font-weight: 400;
+        color: var(--warm);
+      }
+      .copy .upper,
+      .num {
+        color: var(--warm);
+      }
+      .actions {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .action {
+        border: 1px solid #ffffff70;
+        border-radius: 40px;
+        min-height: 48px;
+        padding: 0 22px;
+        display: inline-flex;
+        gap: 11px;
+        align-items: center;
+        font-weight: 500;
+        line-height: 1;
+      }
+      .action svg {
+        width: 13px;
+        height: 13px;
+        fill: currentColor;
+      }
+      .action:hover {
+        border-color: var(--paper);
+        background: #ffffff1c;
+      }
+      .primary {
+        background: var(--paper);
+        color: #131715;
+        border-color: var(--paper);
+      }
+      .primary:hover {
+        background: var(--warm);
+        border-color: var(--warm);
+      }
+      .length {
+        font-size: 12px;
+        opacity: 0.7;
+        font-variant-numeric: tabular-nums;
+      }
+      .intro {
+        padding: 48px 0 24px;
+      }
+      h2 {
+        font-size: clamp(32px, 3.1vw, 52px);
+        letter-spacing: -0.04em;
+      }
+      .intro .micro {
+        max-width: 40em;
+        text-align: right;
+      }
+      #list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 44px 2.7vw;
+      }
+      .still {
+        width: 100%;
+        aspect-ratio: 16/9;
+        display: block;
+        position: relative;
+        overflow: hidden;
+      }
+      .still img {
+        width: 100%;
+        display: block;
+        transition: transform 0.75s;
+      }
+      .still:hover img {
+        transform: scale(1.026);
+      }
+      .still span {
+        position: absolute;
+        bottom: 17px;
+        left: 18px;
+        padding: 7px 13px 7px 11px;
+        background: #0a1016af;
+        color: #fff;
+        font-size: 13px;
+        letter-spacing: 0.02em;
+        font-variant-numeric: tabular-nums;
+        display: flex;
+        align-items: center;
+        gap: 9px;
+        border-radius: 30px;
+        backdrop-filter: blur(14px);
+      }
+      .still span svg {
+        fill: currentColor;
+        height: 12px;
+        width: 12px;
+      }
+      .still:hover span {
+        color: #111;
+        background: var(--paper);
+      }
+      article .row {
+        padding: 16px 0 0;
+        align-items: baseline;
+      }
+      h3 {
+        font-size: clamp(24px, 2.35vw, 39px);
+        letter-spacing: -0.046em;
+        line-height: 1.16;
+      }
+      .num {
+        margin-right: 0.95em;
+        letter-spacing: 0.1em;
+        white-space: nowrap;
+        display: inline-block;
+        font-family: -apple-system, sans-serif;
+        vertical-align: 0.43em;
+      }
+      .meta {
+        font-size: 14px;
+        margin-top: 8px;
+        line-height: 1.4;
+      }
+      .links {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        font-size: 13px;
+        white-space: nowrap;
+        color: var(--sub);
+      }
+      aside {
+        margin: 65px auto;
+        padding: 39px 0;
+        border-block: 1px solid var(--rule);
+        display: grid;
+        gap: 18px;
+        grid-template-columns: 1fr 1.05fr;
+      }
+      aside .serif {
+        font-size: clamp(29px, 3.1vw, 52px);
+        letter-spacing: -0.04em;
+      }
+      aside p {
+        max-width: 52em;
+        font-size: 16px;
+        color: var(--sub);
+      }
+      aside a {
+        border-bottom: 1px solid #a5a397;
+      }
+      footer {
+        padding: 0 0 53px;
+        font-size: 13px;
+        color: var(--sub);
+      }
+      dialog {
+        background: var(--bg);
+        color: var(--paper);
+        width: min(96vw, 151dvh);
+        max-width: 100vw;
+        padding: 0;
+        border: 0;
+        overflow: auto;
+      }
+      dialog::backdrop {
+        background: #030605f6;
+      }
+      body:has(dialog[open]) {
+        overflow: hidden;
+      }
+      dialog .row {
+        padding: 12px 21px;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      dialog .serif {
+        font-size: 23px;
+        letter-spacing: -0.02em;
+      }
+      video {
+        display: block;
+        aspect-ratio: 16/9;
+        width: 100%;
+        max-height: 75dvh;
+        background: black;
+        outline: none;
+      }
+      video::cue {
+        font-size: 80%;
+        color: white;
+        background-color: rgba(0, 0, 0, 0.7);
+      }
+      #chapter {
+        color: var(--paper);
+        font: inherit;
+        max-width: 45vw;
+        border: 1px solid var(--rule);
+        border-radius: 4px;
+        background: var(--bg);
+        padding: 6px;
+      }
+      #unavailable {
+        margin: 12px 21px;
+      }
+      #unavailable a {
+        color: var(--warm);
+      }
+      #notes[aria-pressed='true'] {
+        color: var(--warm);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+      button:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      @media (max-width: 850px) {
+        .lead::before {
+          background-position: 0% center;
+          background-size: cover;
+        }
+        .lead::after {
+          background: linear-gradient(90deg, #060c0ac9 0%, #060c0a97 35%, #060c0a27 80%);
+        }
+        article .row {
+          display: block;
+        }
+        .links {
+          margin-top: 11px;
+        }
+        .intro {
+          display: block;
+        }
+        .intro .micro {
+          text-align: left;
+        }
+        .num {
+          vertical-align: 0.24em;
+        }
+      }
+      @media (max-width: 650px) {
+        .lead::before {
+          background-position: 45% center;
+        }
+        .lead::after {
+          background: linear-gradient(30deg, #000d, transparent);
+        }
+        .copy {
+          padding: 27px 6%;
+          align-self: end;
+        }
+        .action {
+          padding: 0 13px;
+          font-size: 13px;
+          min-height: 42px;
+        }
+        h1 {
+          font-size: 63px;
+          margin: 17px 0 25px;
+        }
+        .actions {
+          gap: 8px;
+        }
+        #list,
+        aside {
+          grid-template-columns: 1fr;
+        }
+        #list {
+          gap: 32px;
+        }
+        article .row {
+          padding-top: 12px;
+        }
+        h3 {
+          font-size: 29px;
+        }
+        header {
+          padding: 15px 0;
+          letter-spacing: 0.09em;
+        }
+        header,
+        header a,
+        .upper {
+          font-size: 10px;
+        }
+        .mark {
+          gap: 6px;
+        }
+        .mark svg {
+          width: 24px;
+        }
+        .intro {
+          padding-top: 28px;
+        }
+        aside {
+          margin: 34px 0;
+        }
+        footer {
+          flex-wrap: wrap;
+        }
+        .meta {
+          font-size: 13px;
+        }
+        dialog .row {
+          padding: 9px 12px;
+          font-size: 13px;
+        }
+        .length {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="mark">
+        <svg
+          viewBox="0 0 40 40"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.2"
+          aria-hidden="true"
+        >
+          <ellipse cx="20" cy="20" rx="7" ry="18" />
+          <ellipse cx="20" cy="20" rx="7" ry="18" transform="rotate(60 20 20)" />
+          <ellipse cx="20" cy="20" rx="7" ry="18" transform="rotate(120 20 20)" />
+          <circle cx="20" cy="20" r="2" fill="currentColor" />
+        </svg>
+        Shader cinema
+      </div>
+      <a href="https://github.com/gokayfem/forms-of-search">GitHub ↗</a>
+    </header>
+    <main>
+      <section class="lead">
+        <div class="copy">
+          <div class="upper">Ten evolutionary algorithms</div>
+          <h1>Forms <em>of</em><br />Search</h1>
+          <div class="actions">
+            <button class="action primary" id="all">
+              <svg viewBox="0 0 12 12"><path d="M2 0 12 6 2 12Z" /></svg>Play all
+              <span class="length">10:00</span>
+            </button>
+            <button class="action" id="flight">
+              Flight <span aria-hidden="true">·</span> 4K <span class="length">01:00</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <div class="row intro">
+        <h2>The films</h2>
+        <p class="micro">One minute each &nbsp; / &nbsp; 1080p &nbsp; / &nbsp; 48 fps</p>
+      </div>
+      <section id="list" aria-label="Individual films"></section>
+      <aside>
+        <div class="serif">How to watch</div>
+        <p>
+          Choose a still to play the finished film. Turn on <strong>Algorithm notes</strong> to see how
+          the search shapes each shot. <strong>Live shader</strong> opens the scene in WebGL with the
+          music and a frame-by-frame scrubber.<br /><br />
+          <a id="flightFile" href="#watch/flight">Flight</a> follows the butterfly from the flower to
+          the forest canopy in one continuous 4K shot. You can also
+          <a href="players/1.html?longtake">explore the camera move live</a>.
+        </p>
+      </aside>
+    </main>
+    <footer>
+      <a id="suiteFile" href="#watch/all">Full film with chapters ↗</a
+      ><a href="Source.zip" download>Offline players &amp; source ↓</a>
+    </footer>
+    <dialog id="screen" aria-labelledby="heading">
+      <div class="row">
+        <div class="serif" id="heading"></div>
+        <button id="exit" class="link">Close &nbsp; ×</button>
+      </div>
+      <video controls playsinline preload="none"></video>
+      <p id="unavailable" hidden role="alert">
+        Video unavailable. <a href="players/1.html">Play the live shader ↗</a>
+      </p>
+      <div class="row" id="tools">
+        <select id="chapter" hidden aria-label="Jump to a film"></select
+        ><button id="notes" class="link" aria-pressed="false">Algorithm notes</button
+        ><a id="live" href="#">Live shader ↗</a><a id="movie" href="#">Open MP4 ↗</a
+        ><button id="next" class="link">Next film →</button>
+      </div>
+    </dialog>
+    <script>
+      const films = __FILMS__,
+        lessons = __LESSONS__
+      const $ = (s) => document.querySelector(s),
+        modal = $('#screen'),
+        vid = $('video'),
+        num = (i) => String(i).padStart(2, '0')
+      const media = __MEDIA__
+      const path = (i) => (i === -1 ? media.flight : i === 0 ? media.suite : media[i])
+      $('#suiteFile').href = media.suite
+      $('#flightFile').href = media.flight
+      const chapter = $('#chapter')
+      chapter.onchange = () => {
+        vid.currentTime = Number(chapter.value) * 60
+        vid.play().catch(() => {})
+      }
+      vid.ontimeupdate = () => {
+        if (!current) chapter.value = String(Math.min(9, Math.floor(vid.currentTime / 60)))
+      }
+      vid.onerror = () => {
+        if (!modal.open || !vid.hasAttribute('src')) return
+        $('#unavailable').hidden = false
+        $('#unavailable a').href =
+          current === -1 ? 'players/1.html?longtake' : 'players/' + Math.max(1, current) + '.html'
+        vid.hidden = true
+      }
+      let current = 0,
+        sub,
+        show = false
+      films.forEach(([title, alg, abbr], k) => {
+        const i = k + 1
+        chapter.add(new Option(num(i) + '  ' + title, k))
+        const row = document.createElement('article')
+        row.innerHTML =
+          '<button type="button" class="still" aria-label="Play ' +
+          title +
+          '"><img alt="" src="covers/' +
+          i +
+          '.jpg"><span><svg viewBox="0 0 12 12"><path d="M2 0 12 6 2 12Z"/></svg>01:00</span></button><div class="row"><div><h3><span class="num">' +
+          num(i) +
+          '</span>' +
+          title +
+          '</h3><p class="meta">' +
+          alg +
+          '</p></div><div class="links"><a href="players/' +
+          i +
+          '.html">Live shader ↗</a><a href="' +
+          path(i) +
+          '">MP4 ↗</a></div></div>'
+        row.querySelector('button').onclick = () => watch(i)
+        $('#list').appendChild(row)
+      })
+      function caption() {
+        const button = $('#notes')
+        button.setAttribute('aria-pressed', show ? 'true' : 'false')
+        button.textContent = show ? 'Algorithm notes on' : 'Algorithm notes'
+        if (sub) sub.mode = show && current !== -1 ? 'showing' : 'disabled'
+      }
+      function watch(i) {
+        current = i
+        const hash = '#watch/' + (i === -1 ? 'flight' : i === 0 ? 'all' : num(i))
+        if (location.hash !== hash) history.replaceState(null, '', hash)
+        chapter.hidden = i !== 0
+        chapter.value = '0'
+        $('#unavailable').hidden = true
+        vid.hidden = false
+        $('#heading').textContent =
+          i < 0 ? 'Flight   ·   One continuous take' : i === 0 ? 'Forms of Search' : films[i - 1][0]
+        vid.src = path(i)
+        vid.poster = i <= 0 ? 'covers/title.jpg' : 'covers/' + i + '.jpg'
+        $('#movie').href = path(i)
+        $('#live').hidden = i === 0
+        $('#live').href = i < 0 ? 'players/1.html?longtake' : 'players/' + i + '.html'
+        $('#next').hidden = i <= 0 || i === 10
+        $('#notes').hidden = i === -1
+        if (!sub) sub = vid.addTextTrack('subtitles', 'Algorithm notes', 'en')
+        sub.mode = 'hidden'
+        for (const cue of Array.from(sub.cues || [])) sub.removeCue(cue)
+        if (i !== -1)
+          lessons.forEach((lines, k) => {
+            if (i !== 0 && k !== i - 1) return
+            const t = i === 0 ? 60 * k : 0
+            for (const [a, b, line] of lines) sub.addCue(new VTTCue(a + t, b + t, line))
+          })
+        caption()
+        if (!modal.open) modal.showModal()
+        vid.play().catch(() => {})
+      }
+      $('#notes').onclick = () => {
+        show = !show
+        caption()
+      }
+      $('#next').onclick = () => watch(current + 1)
+      $('#exit').onclick = () => modal.close()
+      modal.onclose = () => {
+        if (location.hash.startsWith('#watch/'))
+          history.replaceState(null, '', location.href.split('#')[0])
+        vid.pause()
+        vid.removeAttribute('src')
+        vid.load()
+      }
+      modal.onclick = (e) => {
+        const b = modal.getBoundingClientRect()
+        if (
+          e.target === modal &&
+          (e.clientX < b.left || e.clientX > b.right || e.clientY < b.top || e.clientY > b.bottom)
+        )
+          modal.close()
+      }
+      $('#all').onclick = () => watch(0)
+      $('#flight').onclick = () => watch(-1)
+      function deepLink() {
+        const match = location.hash.match(/^#watch\/(flight|all|0[1-9]|10)$/)
+        if (match) watch(match[1] === 'flight' ? -1 : match[1] === 'all' ? 0 : Number(match[1]))
+      }
+      addEventListener('hashchange', deepLink)
+      deepLink()
+    </script>
+  </body>
+</html>

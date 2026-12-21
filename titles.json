@@ -1,0 +1,62 @@
+[
+ [
+  "The Colour of Inheritance",
+  "Genetic Algorithm",
+  "GA",
+  27.8
+ ],
+ [
+  "The Sounding",
+  "Differential Evolution",
+  "DE",
+  6.56
+ ],
+ [
+  "A Narrow Orbit",
+  "Covariance Matrix Adaptation Evolution Strategy",
+  "CMA-ES",
+  13.21
+ ],
+ [
+  "Orchard of Rules",
+  "Genetic Programming",
+  "GP",
+  41.1
+ ],
+ [
+  "Trade Winds",
+  "Non-dominated Sorting Genetic Algorithm II",
+  "NSGA-II",
+  17.8
+ ],
+ [
+  "Six Below",
+  "Evolution Strategies",
+  "ES",
+  24.54
+ ],
+ [
+  "A Third Signal",
+  "NeuroEvolution of Augmenting Topologies",
+  "NEAT",
+  52
+ ],
+ [
+  "Many Ways to Swim",
+  "Multiobjective Evolutionary Algorithm Based on Decomposition",
+  "MOEA-D",
+  10.7
+ ],
+ [
+  "The Last Two Notes",
+  "Evolutionary Programming",
+  "EP",
+  11.5
+ ],
+ [
+  "The Floating Sky",
+  "Non-dominated Sorting Genetic Algorithm III",
+  "NSGA-III",
+  54.3
+ ]
+]
